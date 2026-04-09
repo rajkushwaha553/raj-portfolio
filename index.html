@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raj Kushwaha</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:white;
+  transition:0.4s;
+}
+
+/* LIGHT MODE */
+body.light{
+  background:#f5f5f5;
+  color:#111;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  padding:20px 40px;
+}
+
+/* BUTTON */
+.toggle{
+  padding:8px 15px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  background:white;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* CARD */
+.card{
+  backdrop-filter:blur(20px);
+  background:rgba(255,255,255,0.15);
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  width:350px;
+  transition:0.3s;
+}
+
+/* LIGHT CARD */
+body.light .card{
+  background:white;
+  color:black;
+}
+
+/* BUTTONS */
+.btn{
+  display:block;
+  margin:12px 0;
+  padding:12px;
+  border-radius:30px;
+  text-decoration:none;
+  color:white;
+  transition:0.3s;
+}
+
+.insta{background:linear-gradient(45deg,#fd5949,#d6249f,#285AEB);}
+.youtube{background:red;}
+.whatsapp{background:#25D366;}
+
+.btn:hover{
+  transform:scale(1.05);
+}
+
+/* TEXT */
+.typing{
+  font-size:14px;
+  opacity:0.8;
+  margin-bottom:15px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  opacity:0.7;
+}
+
+/* LIGHT TEXT FIX */
+body.light footer{
+  color:#333;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Raj Kushwaha</h2>
+  <button class="toggle" onclick="toggleMode()">🌙 Mode</button>
+</header>
+
+<section class="hero">
+<div class="card">
+
+<h2>Raj Kushwaha</h2>
+
+<p class="typing" id="typing"></p>
+
+<a href="https://www.instagram.com/rajkushwaha553/" target="_blank" class="btn insta">📸 Instagram</a>
+<a href="https://www.youtube.com/channel/UCo7TD3FDSHqcXaPqx-iEidQ/" target="_blank" class="btn youtube">▶️ YouTube</a>
+<a href="https://wa.me/919301677893" target="_blank" class="btn whatsapp">💬 WhatsApp</a>
+
+</div>
+</section>
+
+<footer>
+© 2026 Raj Kushwaha
+</footer>
+
+<script>
+// ✅ WORKING MODE TOGGLE
+function toggleMode(){
+  document.body.classList.toggle("light");
+}
+
+// ✅ TYPING EFFECT
+let text = "B.Tech CSE Student | DSA Learner 🚀";
+let i = 0;
+
+function type(){
+  if(i < text.length){
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type,50);
+  }
+}
+type();
+</script>
+
+</body>
+</html>
